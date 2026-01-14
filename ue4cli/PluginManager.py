@@ -16,7 +16,7 @@ class PluginManager:
 		plugins = {
 			entry_point.name: entry_point.load()
 			for entry_point
-			in entry_points('ue4cli.plugins')
+			in entry_points(group='ue4cli.plugins')
 		}
 		
 		# Filter out any invalid plugins
