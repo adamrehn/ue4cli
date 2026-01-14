@@ -1,5 +1,5 @@
 from inspect import signature
-import pkg_resources
+from importlib.metadata import entry_points
 
 class PluginManager:
 	"""
@@ -16,7 +16,7 @@ class PluginManager:
 		plugins = {
 			entry_point.name: entry_point.load()
 			for entry_point
-			in pkg_resources.iter_entry_points('ue4cli.plugins')
+			in entry_points('ue4cli.plugins')
 		}
 		
 		# Filter out any invalid plugins
